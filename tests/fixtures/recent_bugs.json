@@ -1,0 +1,32 @@
+[
+  {
+    "key": "SNP-285",
+    "summary": "Search by \"curry curry\" returns 500",
+    "description": "Repeated-word query 'curry curry' on hellofresh_us returns 500 from /search. Internal call to /process on QUS returns 500. traceId 69bac4847238208244cbf1709271c8da."
+  },
+  {
+    "key": "SNP-303",
+    "summary": "\"Bowl\" is not returning results",
+    "description": "Query 'bowl' on hellofresh_us classic-menu returns poor relevancy / no products. Expected: products containing 'bowls' should be returned. Was working better before."
+  },
+  {
+    "key": "SNP-307",
+    "summary": "A search causes a CPU and memory spike",
+    "description": "Search 'The quick brown fox jumped over the lazy dog' on en-US classic-menu causes CPU/memory spike, returns after ~12 seconds. Real-world long queries can bring down the infra."
+  },
+  {
+    "key": "SNP-313",
+    "summary": "Inconsistent search results",
+    "description": "Query 'chi' with reranking enabled returns different result sets across calls. Hypothesis: when _score is identical, OS does not guarantee stable order; need a tiebreaker sort by id."
+  },
+  {
+    "key": "SNP-374",
+    "summary": "Query takes a very long time to complete",
+    "description": "Query 'chicken spicy lem' and 'shawarma-spiced turkey le' both take >3 sec to complete."
+  },
+  {
+    "key": "SNP-439",
+    "summary": "MXP search fails for multi-locale markets (hellofresh_ca)",
+    "description": "Canada market searches fail with 400 from MXP because tenant key 'hellofresh_ca' has no Searcher driver; should be 'hellofresh_ca_en' / 'hellofresh_ca_fr'. Indexer composes tenant correctly via marketToTenant; search path uses raw req.Tenant."
+  }
+]
